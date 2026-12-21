@@ -20,6 +20,12 @@ if "%MSG%"=="" set /p MSG=请输入本次提交说明（直接回车默认 update）:
 if "%MSG%"=="" set MSG=update
 git commit -m "%MSG%"
 git push
-echo.
-echo === 同步完成！代码已保存到 GitHub ===
+if %errorlevel%==0 (
+    echo.
+    echo === 同步完成！代码已保存到 GitHub ===
+) else (
+    echo.
+    echo !!! 推送失败：提交已存在本地，但没有上传到 GitHub !!!
+    echo !!! 请查看上方报错信息；网络问题可稍后在终端执行 git push 重试 !!!
+)
 pause
